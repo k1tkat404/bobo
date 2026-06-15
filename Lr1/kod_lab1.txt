@@ -1,0 +1,33 @@
+#include iostream
+#include string
+#include algorithm
+
+using namespace std;
+
+int main() {
+    string s;                     Объявляем переменную для хранения строки
+    cout  Введите строку ;
+    getline(cin, s);              Читаем всю строку целиком
+
+    int max_len = 0;              Переменная для хранения самой длинной найденной цепочки
+    int current_len = 0;          счетчик текущей последовательности
+
+     перебираем каждый символ 'c' в строке 's'
+    for (char c  s) {
+        if (c == 'a') {
+            current_len++;        Если текущий символ равен 'a'
+                                  Увеличиваем счетчик текущей последовательности на 1
+
+            if (current_len  max_len) {  Если текущая стала длиннее максимальной
+                max_len = current_len;    Обновляем значение максимума
+            }
+        }
+        else {
+            current_len = 0;      Сбрасываем счетчик в ноль
+        }
+    }
+
+    cout  Самая длинная цепочка из 'a'   max_len  endl;  Выводим
+
+    return 0;
+}
